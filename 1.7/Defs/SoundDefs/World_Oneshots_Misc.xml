@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<SoundDef>
+		<defName>VEG_InsectoidTurretTargetAcquired</defName>
+		<context>MapOnly</context>
+		<subSounds>
+			<li>
+				<onCamera>true</onCamera>
+				<grains>
+					<li Class="AudioGrain_Clip">
+						<clipPath>Misc/InsectTurret/InsectTurret_LockOn</clipPath>
+					</li>
+				</grains>
+				<volumeRange>50</volumeRange>
+				<muteWhenPaused>False</muteWhenPaused>
+				<tempoAffectedByGameSpeed>False</tempoAffectedByGameSpeed>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+  <SoundDef>
+    <defName>VGE_AstrorigLand</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Misc/Astrorig/Astrorig_Land_01a</clipPath>
+          </li>
+        </grains>
+        <volumeRange>15</volumeRange>
+        <pitchRange>1</pitchRange>
+        <canVacuumDampen>false</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>VGE_AstrorigLaunch</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipPath>Misc/Astrorig/Astrorig_Launch</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>1</pitchRange>
+        <canVacuumDampen>false</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>VGE_AstrorigPreLaunch</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Misc/Astrorig/Astrorig_Prelaunch_01a</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>1</pitchRange>
+        <canVacuumDampen>false</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>VGE_GravshipChargeBlaster</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Shots/GravshipChargeBlaster</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>60~70</volumeRange>
+        <pitchRange>0.9~1.1</pitchRange>
+        <canVacuumDampen>true</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>VGE_HugeInfernoCannon_Fire</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Shots/HugeInfernoCannon_Fire_01a</clipPath>
+          </li>
+        </grains>
+        <volumeRange>60~70</volumeRange>
+        <pitchRange>0.9~1.1</pitchRange>
+        <canVacuumDampen>true</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+    <SoundDef>
+    <defName>VGE_GaussCannon_Fire</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Shots/GaussCannon_Shot_01a</clipPath>
+          </li>
+        </grains>
+        <volumeRange>60~70</volumeRange>
+        <pitchRange>0.8~1.05</pitchRange>
+        <canVacuumDampen>true</canVacuumDampen>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

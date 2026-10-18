@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <VanillaGravshipExpanded2.GravshipThreatDef>
+        <defName>VGE_Warplatform</defName>
+        <label>Warplatform</label>
+        <incomingLabel>Incoming warplatform</incomingLabel>
+        <weight>10</weight>
+        <description>An orbital bombardment platform has detected your gravship signature and will engage shortly.\n\nTime until arrival: {0}\n\nMove away before it locks in to avoid it, or prepare to fight it.</description>
+        <workerClass>VanillaGravshipExpanded2.GravshipThreatWorker_Warplatform</workerClass>
+        <letterLabel>Incoming warplatform</letterLabel>
+        <letterDesc>An orbital bombardment platform has been activated by your gravship's energy signature. It is currently running target scans and will engage shortly. The orbital platform houses a sensitive warcomputer; destroying this component will disable the platform entirely.\n\nThe platform will continue to fire on your gravship until you move out of range or it is destroyed. Be aware that it takes time to fully engage; if you move away quickly enough, you may be able to escape its detection.\n\nPoint defense turrets, gravarmor, and shield generators can be used to protect against the bombardment. Gravship artillery can be used to attack the enemy over long distances. You can also send a shuttle or drop pods to the enemy location to handle it personally.</letterDesc>
+        <arrivalLetterLabel>Warplatform</arrivalLetterLabel>
+        <arrivalLetterDesc>An orbital bombardment warplatform has arrived and is actively engaging your gravship. Your vessel will be under continuous fire from the platform's weapons. To survive, you must neutralize the platform either by destroying all gauss bombards, or destroying or hacking the central warcomputer.\n\nYou can fight back using your gravship's artillery, shield generators, and point defenses to withstand the bombardment. Alternatively, send a shuttle or drop pods to the enemy location to board the platform and destroy its sensitive internal warcomputer directly. If you cannot stop the bombardment, you must attempt to escape its range immediately.</arrivalLetterDesc>
+        <baseCountdownHours>48</baseCountdownHours>
+        <jammerExtensionHours>24</jammerExtensionHours>
+        <escapeMidBattleVisibilityLoss>400000</escapeMidBattleVisibilityLoss>
+        <earlyEscapeVisibilityLoss>100000</earlyEscapeVisibilityLoss>
+        <escapeDistance>25</escapeDistance>
+        <despawnHours>72</despawnHours>
+        <hoursBombardmentOnEngineDestroyed>12</hoursBombardmentOnEngineDestroyed>
+        <worldObjectDef>VGE_ActiveWarplatform</worldObjectDef>
+        <tileSpawnDistanceRange>5~20</tileSpawnDistanceRange>
+        <mapSize>250</mapSize>
+        <defeatBuildings>
+            <li>VGE_HostileWarcomputer</li>
+        </defeatBuildings>
+        <escapedMessage>You are now out of reach of the enemy warplatform.</escapedMessage>
+        <earlyEscapeMessage>You have moved out of range of the warplatform before it could engage. It will not pursue you further.</earlyEscapeMessage>
+        <defeatLetter>Warplatform defeated</defeatLetter>
+        <defeatLetterDesc>Warplatform threat has been defeated, but the area still offers valuable loot. You can salvage the wreck of the warplatform to gain some valuable resources.\n\nWarplatform will destabilize and collapse within {0}.</defeatLetterDesc>
+        <disengagesLetter>Warplatform disengages</disengagesLetter>
+        <disengagesLetterDesc>Warplatform has achieved all pre-programmed goals and has effectively destroyed your gravship. It has now disengaged.\n\nConsider this a valuable lesson.</disengagesLetterDesc>
+        <alertExplanation>An enemy warplatform has targeted {0}. It will continuously bombard the gravship until it is destroyed. Destroy or hack the internal warcomputer, or try and escape.</alertExplanation>
+    </VanillaGravshipExpanded2.GravshipThreatDef>
+
+    <VanillaGravshipExpanded2.GravshipThreatDef>
+        <defName>VGE_SalvagerStation</defName>
+        <label>Salvager station</label>
+        <incomingLabel>Tribute demand</incomingLabel>
+        <weight>4</weight>
+        <description>A salvager orbital station is demanding tribute of {0} silver or it will open fire.\n\nTime until tribute needs to be paid: {1}\n\nYou can ask them to postpone the payment, but the grav engine will be locked remotely until the tribute is paid or the station is defeated. You can also pay the fee immediately, if you have the funds. Running away will likely have the salvagers send a search party after you.</description>
+        <workerClass>VanillaGravshipExpanded2.GravshipThreatWorker_SalvagerStation</workerClass>
+        <letterLabel>Tribute demand</letterLabel>
+        <letterDesc>An incoming transmission has been intercepted from a nearby salvager station, {0}. Its leader, {1}, has issued a demand for tribute.\n\nThe station has locked its weapons on {2} and will open fire unless you pay a tribute of {3} silver. You are being given time to deliberate, but you must choose quickly: you can pay the full amount to secure your safety, or request to postpone the payment by {4} days. Be warned that choosing to delay will force a remote lock on your gravship's engine, preventing you from departing. If you refuse to pay, the station will initiate an immediate attack.\n\nIf it attacks, the salvager station will continue to fire on your gravship until you move out of range or it is destroyed.\n\nPoint defense turrets, gravarmor, and shield generators can be used to protect against the bombardment. Gravship artillery can be used to attack the enemy over long distances. You can also send a shuttle or drop pods to the enemy location to handle it personally.</letterDesc>
+        <arrivalLetterLabel>Salvager station</arrivalLetterLabel>
+        <arrivalLetterDesc>A salvager orbital station has locked in and is engaging your gravship. Your vessel will be under continuous fire from the numerous artillery pieces and missile launchers. To survive, you must destroy enemy gravship artillery pieces and the gravlock tether.\n\nYou can fight back using your gravship's artillery, shield generators, and point defenses to withstand the bombardment. Alternatively, send a shuttle or drop pods to the enemy location to board the orbital platform and destroy the gravlock tether and gravship artillery pieces. If you cannot stop the bombardment, you must attempt to escape its range immediately.</arrivalLetterDesc>
+        <baseCountdownHours>24</baseCountdownHours>
+        <jammerExtensionHours>6</jammerExtensionHours>
+        <escapeMidBattleVisibilityLoss>400000</escapeMidBattleVisibilityLoss>
+        <earlyEscapeVisibilityLoss>400000</earlyEscapeVisibilityLoss>
+        <escapeDistance>25</escapeDistance>
+        <despawnHours>72</despawnHours>
+        <hoursBombardmentOnEngineDestroyed>6</hoursBombardmentOnEngineDestroyed>
+        <worldObjectDef>VGE_ActiveSalvagerStation</worldObjectDef>
+        <tileSpawnDistanceRange>5~20</tileSpawnDistanceRange>
+        <mapSize>250</mapSize>
+        <escapedMessage>You are now out of reach of the salvager orbital station.</escapedMessage>
+        <earlyEscapeMessage>You are now out of reach of the salvager orbital station.</earlyEscapeMessage>
+        <defeatLetter>Salvager station defeated</defeatLetter>
+        <defeatLetterDesc>Salvager orbital platform threat has been defeated, but the area still offers valuable loot. You can salvage the wreck of the orbital warplatform to gain some valuable resources. Be careful, as platform defenses, as well as remaining salvagers will still pose a threat.\n\nOrbital platform will destabilize and collapse within {0}.</defeatLetterDesc>
+        <disengagesLetter>Salvager station disengages</disengagesLetter>
+        <disengagesLetterDesc>Salvager station has destroyed your grav engine. They are celebrating. You should have paid the tribute.\n\nConsider this a valuable lesson.</disengagesLetterDesc>
+        <alertExplanation>A salvager orbital station has targeted {0}. It will continuously bombard the gravship until it is destroyed. You can destroy the enemy gravship artillery pieces and the gravlock tether, or try and escape. If you escape, salvagers will likely send a search party.</alertExplanation>
+    </VanillaGravshipExpanded2.GravshipThreatDef>
+
+    <VanillaGravshipExpanded2.GravshipThreatDef>
+        <defName>VGE_EnemyGravjumper</defName>
+        <label>Enemy gravjumper</label>
+        <incomingLabel>Incoming gravjumper</incomingLabel>
+        <weight>2</weight>
+        <description>An enemy gravjumper is locking in and will engage shortly.\n\nTime until arrival: {0}\n\nMove away before it arrives to avoid it, or prepare to fight it.</description>
+        <workerClass>VanillaGravshipExpanded2.GravshipThreatWorker_EnemyGravjumper</workerClass>
+        <letterLabel>Enemy gravjumper</letterLabel>
+        <letterDesc>An enemy gravjumper called {0} has intercepted your landing coordinates and prepares to intercept. It is currently running final scans to determine the best assault approach. Gravjumper is a compact, short-range gravship that relies on the gravjumper engine and a pilot cockpit to operate. Offers minimal substructure support and footprint, making it ideal for scouting and exploration. Destroying the gravjumper engine will disable it permanently.\n\nThe gravjumper will continuously fire at your location until you move out of range or destroy it. It may decide to move in, in which case it will land on your local area and engage you up close. You can avoid that by destroying the thrusters, the fuel tanks or the pilot’s cockpit. If you move away now, you may be able to shake it off.\n\nPoint defense turrets, gravarmor, and shield generators can be used to protect against the bombardment. Gravship artillery can be used to attack the enemy over long distances. You can also send a shuttle or drop pods to the enemy location to handle it personally.</letterDesc>
+        <arrivalLetterLabel>Gravjumper attacks</arrivalLetterLabel>
+        <arrivalLetterDesc>An enemy gravjumper has arrived in orbit and begins the attack on your gravship. Your vessel will be under continuous fire from the gravjumper’s weapons. To survive, you must destroy the enemy gravjumper engine, as well as eliminate all of the gravjumper’s artillery turrets.\n\nYou can fight back using your gravship's artillery, shield generators, and point defenses to withstand the bombardment. Alternatively, send a shuttle or drop pods to the enemy location to board the gravjumper and destroy it from the inside. If you cannot defend yourself, you must attempt to escape its range immediately.</arrivalLetterDesc>
+        <baseCountdownHours>48</baseCountdownHours>
+        <jammerExtensionHours>24</jammerExtensionHours>
+        <escapeMidBattleVisibilityLoss>400000</escapeMidBattleVisibilityLoss>
+        <earlyEscapeVisibilityLoss>100000</earlyEscapeVisibilityLoss>
+        <escapeDistance>25</escapeDistance>
+        <despawnHours>16</despawnHours>
+        <hoursBombardmentOnEngineDestroyed>12</hoursBombardmentOnEngineDestroyed>
+        <worldObjectDef>VGE_ActiveEnemyGravjumper</worldObjectDef>
+        <tileSpawnDistanceRange>5~20</tileSpawnDistanceRange>
+        <mapSize>250</mapSize>
+        <defeatBuildings>
+            <li>VGE_EnemyGravjumperEngine</li>
+        </defeatBuildings>
+        <escapedMessage>You have escaped the enemy gravjumper.</escapedMessage>
+        <earlyEscapeMessage>You have escaped the enemy gravjumper.</earlyEscapeMessage>
+        <defeatLetter>Gravjumper defeated</defeatLetter>
+        <defeatLetterDesc>Enemy gravjumper threat has been defeated, but the area still offers valuable loot. You can salvage the wreck of the gravjumper to gain some valuable resources.\n\nGravjumper will destabilize and collapse within {0}.</defeatLetterDesc>
+        <disengagesLetter>Gravjumper disengages</disengagesLetter>
+        <disengagesLetterDesc>{0} has effectively destroyed your gravship. It has now disengaged.\n\nConsider this a valuable lesson.</disengagesLetterDesc>
+        <alertExplanation>An enemy gravjumper has targeted {0}. It will continuously bombard the gravship until it is destroyed. Destroy the enemy gravjumper engine to permanently disable their ship.</alertExplanation>
+    </VanillaGravshipExpanded2.GravshipThreatDef>
+
+    <VanillaGravshipExpanded2.GravshipThreatDef>
+        <defName>VGE_OrbitalCluster</defName>
+        <label>Orbital cluster</label>
+        <incomingLabel>Incoming orbital cluster</incomingLabel>
+        <weight>6</weight>
+        <description>A mechanoid orbital combat cluster has locked in on your position and will attack soon.\n\nTime until arrival: {0}\n\nMoving away will likely delay the attack, but sooner or later an orbital cluster will need to be defeated to stop the threat.</description>
+        <workerClass>VanillaGravshipExpanded2.GravshipThreatWorker_OrbitalCluster</workerClass>
+        <letterLabel>Incoming orbital cluster</letterLabel>
+        <letterDesc>A mechanoid orbital cluster has locked onto your gravship's coordinates and is slowly moving into position to engage. This massive structure houses a mechanoid grav engine; destroying this core will yield a gravcore. The cluster is heavily armed with a vast number of mechanoid gravship artillery units and is defended by a significant force of mechanoids - all of which have to be destroyed to defeat the cluster.\n\nBe warned: this cluster is part of an extensive orbital network. It will relentlessly track your signature: attempting to flee will only cause another orbital cluster to move into range to engage. You must prepare to neutralize this threat or face the consequences.\n\nPoint defense turrets, gravarmor, and shield generators can be used to protect against the bombardment. Gravship artillery can be used to attack the enemy over long distances. You can also send a shuttle or drop pods to the enemy location to handle it personally.</letterDesc>
+        <arrivalLetterLabel>Orbital cluster</arrivalLetterLabel>
+        <arrivalLetterDesc>A mechanoid orbital cluster has arrived and is actively engaging your gravship. Your vessel will be under continuous fire from the cluster's weapons. To survive, you must neutralize the cluster by destroying the mechanoid grav engine, as well as all enemy artillery.\n\nYou can fight back using your gravship's artillery, shield generators, and point defenses to withstand the bombardment. Alternatively, send a shuttle or drop pods to the enemy location to board the cluster and destroy the mechanoid grav engine directly. If you cannot stop the bombardment, you must attempt to escape its range immediately, but be warned that another orbital cluster will likely engage you again.</arrivalLetterDesc>
+        <baseCountdownHours>240~600</baseCountdownHours>
+        <jammerExtensionHours>120</jammerExtensionHours>
+        <escapeMidBattleVisibilityLoss>400000</escapeMidBattleVisibilityLoss>
+        <earlyEscapeVisibilityLoss>100000</earlyEscapeVisibilityLoss>
+        <escapeDistance>25</escapeDistance>
+        <despawnHours>48</despawnHours>
+        <hoursBombardmentOnEngineDestroyed>12</hoursBombardmentOnEngineDestroyed>
+        <worldObjectDef>VGE_ActiveOrbitalCluster</worldObjectDef>
+        <tileSpawnDistanceRange>5~20</tileSpawnDistanceRange>
+        <mapSize>250</mapSize>
+        <escapedMessage>You have managed to escape the mechanoid orbital cluster.</escapedMessage>
+        <earlyEscapeMessage>You have managed to shake off the mechanoid orbital cluster.</earlyEscapeMessage>
+        <defeatLetter>Orbital cluster defeated</defeatLetter>
+        <defeatLetterDesc>Orbital cluster threat has been defeated, but the area still offers valuable loot. You can salvage the wreck of the cluster to gain some valuable resources - but be careful, as the defending mechanoids will still put up a fight.\n\nOrbital cluster will destabilize and collapse within {0}.</defeatLetterDesc>
+        <disengagesLetter>Orbital cluster disengages</disengagesLetter>
+        <disengagesLetterDesc>Orbital cluster no longer perceives you as a threat and has effectively destroyed your gravship. It has now disengaged.\n\nConsider this a valuable lesson.</disengagesLetterDesc>
+        <alertExplanation>A mechanoid orbital combat cluster has targeted {0}. It will continuously bombard the gravship until it is destroyed. Destroy the mechanoid grav engine, as well as all enemy artillery pieces, or try and escape, but bear in mind that another cluster will likely attack you when you do.</alertExplanation>
+    </VanillaGravshipExpanded2.GravshipThreatDef>
+
+    <VanillaGravshipExpanded2.GravshipThreatDef>
+        <defName>VGE_EnemyGravship</defName>
+        <label>Enemy gravship</label>
+        <incomingLabel>Incoming gravship</incomingLabel>
+        <weight>4</weight>
+        <description>An enemy gravship is preparing the bombardment and will engage shortly.\n\nTime until arrival: {0}\n\nMove away before it arrives to avoid it, or prepare to fight it.</description>
+        <workerClass>VanillaGravshipExpanded2.GravshipThreatWorker_EnemyGravship</workerClass>
+        <letterLabel>Enemy gravship</letterLabel>
+        <letterDesc>An enemy gravship called {0} has successfully triangulated your landing coordinates and is moving into a high-orbit position to begin orbital bombardment. It is currently locking targeting sensors onto your position. Gravship is a versatile mid-sized vessel powered by a standard gravship engine and launched via a pilot console. Balanced in size and support, it can serve as a mobile base with sufficient upgrades. Suitable for long-term travel and projecting power. Destroying the gravship engine will disable it permanently.\n\nThe gravship will continuously fire at your location until you move out of range or destroy it. If you move away now, you may be able to shake it off.\n\nPoint defense turrets, gravarmor, and shield generators can be used to protect against the bombardment. Gravship artillery can be used to attack the enemy over long distances. You can also send a shuttle or drop pods to the enemy location to handle it personally.</letterDesc>
+        <arrivalLetterLabel>Gravship attacks</arrivalLetterLabel>
+        <arrivalLetterDesc>An enemy gravship has arrived in orbit and begins the attack on your gravship. Your vessel will be under continuous fire from the gravship’s weapons. To survive, you must destroy the enemy gravship engine, as well as eliminate all of the gravship’s artillery turrets.\n\nYou can fight back using your gravship's artillery, shield generators, and point defenses to withstand the bombardment. Alternatively, send a shuttle or drop pods to the enemy location to board the gravjumper and destroy it from the inside. If you cannot defend yourself, you must attempt to escape its range immediately.</arrivalLetterDesc>
+        <baseCountdownHours>72</baseCountdownHours>
+        <jammerExtensionHours>24</jammerExtensionHours>
+        <escapeMidBattleVisibilityLoss>400000</escapeMidBattleVisibilityLoss>
+        <earlyEscapeVisibilityLoss>100000</earlyEscapeVisibilityLoss>
+        <escapeDistance>25</escapeDistance>
+        <despawnHours>24</despawnHours>
+        <hoursBombardmentOnEngineDestroyed>12</hoursBombardmentOnEngineDestroyed>
+        <worldObjectDef>VGE_ActiveEnemyGravship</worldObjectDef>
+        <tileSpawnDistanceRange>5~20</tileSpawnDistanceRange>
+        <mapSize>250</mapSize>
+        <defeatBuildings>
+            <li>VGE_EnemyGravEngine</li>
+        </defeatBuildings>
+        <escapedMessage>You have escaped the enemy gravship.</escapedMessage>
+        <earlyEscapeMessage>You have escaped the enemy gravship.</earlyEscapeMessage>
+        <defeatLetter>Gravship defeated</defeatLetter>
+        <defeatLetterDesc>Enemy gravship threat has been defeated, but the area still offers valuable loot. You can salvage the wreck of the gravship to gain some valuable resources.\n\nGravship will destabilize and collapse within {0}.</defeatLetterDesc>
+        <disengagesLetter>Gravship disengages</disengagesLetter>
+        <disengagesLetterDesc>{0} has effectively destroyed your gravship. It has now disengaged.\n\nConsider this a valuable lesson.</disengagesLetterDesc>
+        <alertExplanation>An enemy gravship has targeted {0}. It will continuously bombard the gravship until it is destroyed. Destroy the enemy gravship engine and any artillery they have to permanently disable their ship.</alertExplanation>
+    </VanillaGravshipExpanded2.GravshipThreatDef>
+
+</Defs>

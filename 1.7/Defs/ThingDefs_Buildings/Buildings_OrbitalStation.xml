@@ -1,0 +1,1154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_AstrofuelBarrel</defName>
+		<label>astrofuel barrel</label>
+		<description>A barrel of volatile astrofuel. It will explode if damaged.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<WorkToBuild>600</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/AstrofuelBarrel</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<costList>
+			<VGE_Astrofuel>10</VGE_Astrofuel>
+		</costList>
+		<resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>5.9</explosiveRadius>
+				<explosiveDamageType>VGE_AstrofireDamage</explosiveDamageType>
+				<startWickOnDamageTaken>
+					<li>Flame</li>
+					<li>VGE_AstrofireDamage</li>
+				</startWickOnDamageTaken>
+				<damageAmountBase>10</damageAmountBase>
+				<startWickHitPointsPercent>0.8</startWickHitPointsPercent>
+				<postExplosionSpawnThingDef>VGE_Filth_Astrofuel</postExplosionSpawnThingDef>
+				<postExplosionSpawnChance>0.15</postExplosionSpawnChance>
+				<wickTicks>480~480</wickTicks>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_AstrofuelPipeSegment</defName>
+		<label>astrofuel pipe segment</label>
+		<description>A long segment of an overground astrofuel pipe. It will explode if damaged, and will leak astrofuel when damaged.</description>
+		<passability>PassThroughOnly</passability>
+		<thingClass>VanillaGravshipExpanded2.Building_LeakyPipe</thingClass>
+		<fillPercent>0.65</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,1)</size>
+		<rotatable>true</rotatable>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>400</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<WorkToBuild>600</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/AstrofuelPipeSegment/AstrofuelPipeSegment</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,1)</drawSize>
+		</graphicData>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>7.9</explosiveRadius>
+				<explosiveDamageType>VGE_AstrofireDamage</explosiveDamageType>
+				<startWickOnDamageTaken>
+					<li>Flame</li>
+					<li>VGE_AstrofireDamage</li>
+				</startWickOnDamageTaken>
+				<damageAmountBase>10</damageAmountBase>
+				<startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+				<postExplosionSpawnThingDef>VGE_Filth_Astrofuel</postExplosionSpawnThingDef>
+				<postExplosionSpawnChance>0.15</postExplosionSpawnChance>
+				<wickTicks>480~480</wickTicks>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_ExplosivesCrate</defName>
+		<label>explosives crate</label>
+		<description>A container of mining charges. It will explode if damaged.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(2,2)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>600</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/ExplosiveCrate</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>5.9</explosiveRadius>
+				<explosiveDamageType>Bomb</explosiveDamageType>
+				<startWickOnDamageTaken>
+					<li>Flame</li>
+					<li>VGE_AstrofireDamage</li>
+				</startWickOnDamageTaken>
+				<damageAmountBase>50</damageAmountBase>
+				<startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+				<wickTicks>480~480</wickTicks>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_FloorOxygenVent</defName>
+		<label>floor oxygen vent</label>
+		<thingClass>Building_LifeSupportUnit</thingClass>
+		<description>An oxygen vent leading to a deeper oxygen installation, continuously pushing oxygen into the room.</description>
+		<altitudeLayer>FloorEmplacement</altitudeLayer>
+		<passability>Standable</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Rare</tickerType>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/FloorOxygenVent</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_AmbientSound">
+				<sound>OxygenPump_Ambient</sound>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_LockedShuttle</defName>
+		<label>locked shuttle</label>
+		<description>A chemfuel-powered shuttle designed for long-distance travel, typically utilized by the trading guild. Heavy magnetic clamps prevent it from being operated without authorization, but it can still be deconstructed to obtain the shuttle engine.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,5)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>600</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<WorkToBuild>3000</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/LockedShuttle/LockedShuttle</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,5)</drawSize>
+		</graphicData>
+		<costList>
+			<Steel>85</Steel>
+			<Plasteel>35</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<ShuttleEngine>1</ShuttleEngine>
+		</costList>
+		<killedLeavings>
+			<ChunkSlagSteel>2</ChunkSlagSteel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</killedLeavings>
+		<resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_NavBeacon</defName>
+		<label>nav beacon</label>
+		<description>A ship navigation beacon. Used to help shuttles and larger vessels with docking procedures.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.3</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/NavBeacon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>3</glowRadius>
+				<glowColor>(111, 161, 111, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_OrbitalLight</defName>
+		<label>orbital light</label>
+		<description>An internally powered standing lamp that lights an area. People need light to move and work at full speed. In case of loss of pressure, the light will turn red.</description>
+		<passability>PassThroughOnly</passability>
+		<thingClass>VanillaGravshipExpanded2.Building_OrbitalLight</thingClass>
+		<fillPercent>0.2</fillPercent>
+		<pathCost>14</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Rare</tickerType>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/OrbitalLight</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<costList>
+			<Steel>10</Steel>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>8.3</glowRadius>
+				<glowColor>(214, 148, 94, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_Oxyfarm</defName>
+		<label>oxyfarm</label>
+		<description>A small, self-contained tank filled with engineered oxyalgae, capable of producing oxygen in small, steady quantities.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.45</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(2,1)</size>
+		<tickerType>Rare</tickerType>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>550</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Oxyfarm/Oxyfarm</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2,1)</drawSize>
+		</graphicData>
+		<costList>
+			<VGE_Oxyalgae>35</VGE_Oxyalgae>
+		</costList>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="PipeSystem.CompProperties_ResourceTrader">
+				<resourceOffOverlay>false</resourceOffOverlay>
+				<producerLowPowerWhenStorageFull>true</producerLowPowerWhenStorageFull>
+				<pipeNet>VGE_OxygenNet</pipeNet>
+				<consumptionPerTick>-0.4</consumptionPerTick>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_PowerSocket</defName>
+		<label>power socket</label>
+		<description>A medium-sized power socket emerging from a deeper capacitor bank under the floor. Constantly generates a steady supply of power.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.25</fillPercent>
+		<pathCost>14</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>250</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/PowerSocket</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerPlant</compClass>
+				<basePowerConsumption>-1000</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_SpacerCrate</defName>
+		<label>spacer crate</label>
+		<description>A spacer, futuristic crate with nothing of value in it.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.3</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>250</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/SpacerCrate</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationAntenna</defName>
+		<label>station antenna</label>
+		<description>A precise but fragile antenna used to transmit communications between the orbital stations.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.2</fillPercent>
+		<pathCost>18</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>250</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationAntenna</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationEquipmentBlock</defName>
+		<label>station equipment block</label>
+		<description>A modular array of station equipment blocks, kept in perfect working order. These units handle critical station logistics and system maintenance.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(4,2)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationEquipmentBlock/StationEquipmentBlock</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(4,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>2</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationConsole</defName>
+		<label>station console</label>
+		<description>A special console used to monitor and control various subsystems of the orbital station.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.4</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,1)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationConsole_Large/StationConsole_Large</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>1</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_SmallStationConsole</defName>
+		<label>small station console</label>
+		<description>A special console used to monitor and control various subsystems of the orbital station.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.4</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(2,1)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationConsole_Small/StationConsole_Small</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>1</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationFilingCabinet</defName>
+		<label>station filing cabinet</label>
+		<description>A filing cabinet containing some documents, critical and not, related to the orbital station.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.24</fillPercent>
+		<pathCost>22</pathCost>
+		<size>(1,1)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationFilingCabinet/StationFilingCabinet</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationLockerBank</defName>
+		<label>station locker bank</label>
+		<description>A bank of lockers. Used on orbital stations to hold personal belongings of crewmembers.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,1)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationLockerBank/StationLockerBank</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3.5,1.5)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>1</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_StationSystemRack</defName>
+		<label>station system rack</label>
+		<description>A rack unit packed with unidentifiable devices. Nothing on it seems particularly valuable.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.4</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,1)</size>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/StationSystemRack/StationSystemRack</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>1</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_TradingContainer</defName>
+		<label>trading container</label>
+		<description>A large sealed container belonging to some sort of orbital trader’s stockpile. It may contain valuable supplies, but needs to be destroyed to release them.</description>
+		<passability>PassThroughOnly</passability>
+		<thingClass>VanillaGravshipExpanded2.Building_TradingContainer</thingClass>
+		<fillPercent>0.4</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(2,2)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Containers</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+		</building>
+		<killedLeavings>
+			<ChunkSlagSteel>2</ChunkSlagSteel>
+		</killedLeavings>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerPallet_Medicine</defName>
+		<label>spacer medicine pallet</label>
+		<description>A pallet containing medical supplies. Can be looted to yield medicine.</description>
+		<size>(2, 2)</size>
+		<fillPercent>0.3</fillPercent>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpacerPallet_Medicine</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/Building/Ancient/OpenableContainers/AirdropPallet_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_Pallet_Medicine</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerPallet_SurvivalMeals</defName>
+		<label>spacer rations pallet</label>
+		<description>A pallet containing stacked rations. Can be looted to yield survival meals.</description>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpacerPallet_SurvivalMeals</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<size>(2, 2)</size>
+		<fillPercent>0.3</fillPercent>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/Building/Ancient/OpenableContainers/AirdropPallet_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_Pallet_SurvivalMeals</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerBox_ComponentIndustrial</defName>
+		<label>spacer component box</label>
+		<description>A spacer logistical box filled with valuable components. They’re intact and very usable.</description>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpacerComponentBox_Close</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1, 1)</size>
+		<fillPercent>0.2</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/OrbitalStation/Lootable/SpacerComponentBox_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(1,1)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_AncientBox_ComponentIndustrial</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerBox_ComponentSpacer</defName>
+		<label>spacer electronics box</label>
+		<description>A spacer logistical box filled with electronics and advanced components. Everything seems to work fine.</description>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpacerElectronicsBox_Close</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1, 1)</size>
+		<fillPercent>0.2</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/OrbitalStation/Lootable/SpacerElectronicsBox_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(1,1)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_AncientBox_ComponentSpacer</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerBox_Steel</defName>
+		<label>spacer steel box</label>
+		<description>A spacer logistical box filled with steel scrap. It's heavy but might contain some recoverable metal.</description>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpacerSteelBox_Close</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1, 1)</size>
+		<fillPercent>0.2</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/OrbitalStation/Lootable/SpacerSteelBox_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(1,1)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_AncientBox_SteelSlag</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VGE_OrbitalStationLowTechCrateBase">
+		<defName>VGE_SpacerBox_Gravlite</defName>
+		<label>spacer gravlite box</label>
+		<description>A spacer logistical box filled with gravlite panel chunks. While most of it seems like gravlite waste, some chunks appear intact.</description>
+		<graphicData>
+			<texPath>Things/OrbitalStation/Lootable/SpaceGravliteBox_Close</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1, 1)</size>
+		<fillPercent>0.2</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+		</statBases>
+		<rotatable>false</rotatable>
+		<comps>
+			<li Class="CompProperties_EmptyStateGraphic">
+				<graphicData>
+					<texPath>Things/OrbitalStation/Lootable/SpaceGravliteBox_Open</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(1,1)</drawSize>
+				</graphicData>
+			</li>
+			<li Class="CompProperties_LootSpawn">
+				<contents>Reward_SpacerBox_Gravlite</contents>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingSetMakerDef>
+		<defName>Reward_SpacerBox_Gravlite</defName>
+		<root Class="ThingSetMaker_RandomOption">
+			<options>
+				<!-- Gravlite -->
+				<li>
+					<weight>1</weight>
+					<thingSetMaker Class="ThingSetMaker_StackCount">
+						<fixedParams>
+							<filter>
+								<thingDefs>
+									<li>GravlitePanel</li>
+								</thingDefs>
+							</filter>
+							<countRange>16~40</countRange>
+						</fixedParams>
+					</thingSetMaker>
+				</li>
+			</options>
+		</root>
+	</ThingSetMakerDef>
+
+<ThingDef ParentName="AncientEmergencyLightBase">
+    <label>station light</label>
+    <defName>VGE_StationLight_Blue</defName>
+	<description>A special light panel wired to the station's main power source.</description>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>14</glowRadius>
+        <glowColor>(134, 190, 224, 0)</glowColor>
+      </li>
+    </comps>
+    <graphicData>
+      <texPath>Things/OrbitalStation/StationLight_Blue/StationLight_Blue</texPath>
+	</graphicData>
+	<designationCategory>VGE_Designer</designationCategory>
+  </ThingDef>
+
+<ThingDef ParentName="AncientEmergencyLightBase">
+    <label>station light</label>
+    <defName>VGE_StationLight</defName>
+	<description>A special light panel wired to the station's main power source.</description>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>14</glowRadius>
+        <glowColor>(214,148,94,0)</glowColor>
+      </li>
+    </comps>
+    <graphicData>
+      <texPath>Things/OrbitalStation/StationLight/StationLight</texPath>
+	</graphicData>
+	<designationCategory>VGE_Designer</designationCategory>
+  </ThingDef>
+
+  	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_PosBeacon_Green</defName>
+		<label>pos beacon</label>
+		<description>An orbital station positioning beacon. Used to ensure the orbital station does not drift off-orbit.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.3</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/PositionBeacon/PositionBeaconGreen</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(0, 255, 0, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+  	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE2_PosBeacon_Red</defName>
+		<label>pos beacon</label>
+		<description>An orbital station positioning beacon. Used to ensure the orbital station does not drift off-orbit.</description>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.3</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/PositionBeacon/PositionBeaconRed</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(255, 0, 0, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+  <ThingDef ParentName="AncientEmergencyLightBase">
+    <label>ancient warning light</label>
+    <defName>VGE_AncientEmergencyLight_Orange</defName>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(232, 138, 35, 0)</glowColor>
+      </li>
+    </comps>
+	<designationCategory>VGE_Designer</designationCategory>
+  </ThingDef>
+
+    <ThingDef ParentName="VGE_EnemyPropBase">
+        <defName>VGE_InfestedGravlockTether</defName>
+        <label>infested gravlock tether</label>
+        <description>A corrupted gravlock tether that has been hollowed out and repurposed into a gigantic exoinsectoid hive. Integrated directly into the station's ventilation system, this pulsing structure continuously pumps larvae through the vents, spawning new insectoids that spread throughout the station.\n\nDestroy the infested gravlock tether to obtain a gravcore.</description>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <graphicData>
+            <graphicClass>Graphic_Single</graphicClass>
+            <texPath>Things/Insectoids/Structures/InfestedGravlockTether/InfestedGravlockTether</texPath>
+            <drawSize>(6,6)</drawSize>
+            <addTopAltitudeBias>true</addTopAltitudeBias>
+        </graphicData>
+        <statBases>
+            <MaxHitPoints>4000</MaxHitPoints>
+            <Mass>120</Mass>
+            <Flammability>0.8</Flammability>
+            <Beauty>-40</Beauty>
+        </statBases>
+        <size>(5,5)</size>
+        <passability>PassThroughOnly</passability>
+        <fillPercent>0.6</fillPercent>
+        <pathCost>20</pathCost>
+        <rotatable>false</rotatable>
+        <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<building>
+     		<deconstructible>false</deconstructible>
+     		<repairable>false</repairable>
+     		<claimable>false</claimable>
+			<displayAttackToDestroyOnInspectPane>true</displayAttackToDestroyOnInspectPane>
+		</building>
+        <costList>
+            <Gravcore>1</Gravcore>
+            <GravlitePanel>100</GravlitePanel>
+            <ComponentSpacer>6</ComponentSpacer>
+            <InsectJelly>150</InsectJelly>
+        </costList>
+        <killedLeavings>
+            <Gravcore>1</Gravcore>
+            <GravlitePanel>100</GravlitePanel>
+            <ComponentSpacer>6</ComponentSpacer>
+            <InsectJelly>150</InsectJelly>
+        </killedLeavings>
+        <tickerType>Normal</tickerType>
+        <comps>
+            <li Class="VanillaGravshipExpanded2.CompProperties_InfestedGravlockTether" />
+            <li Class="CompProperties_Glower">
+                <glowRadius>7</glowRadius>
+                <glowColor>(255, 40, 40, 0)</glowColor>
+            </li>
+    	  <li Class="CompProperties_InspectString">
+     		   <inspectString>Contains: Gravcore</inspectString>
+    	  </li>
+            <li Class="CompProperties_LetterOnRevealed">
+                <label>Infested gravlock tether</label>
+                <text>You detect the heavy signs of the exoinsectoid mega-hive nearby. The infested gravlock tether must be destroyed to yield valuable gravcore and stop the ongoing infestation.</text>
+                <letterDef>NeutralEvent</letterDef>
+            </li>
+        </comps>
+    </ThingDef>
+
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE_InfestedVent</defName>
+		<label>infested vent</label>
+		<description>A broken down vent leading deeper into the orbital station installation. Chittering and movement can be heard down below.</description>
+		<altitudeLayer>FloorEmplacement</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Rare</tickerType>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Insectoids/Structures/InfestedVent/InfestedVent</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+		</building>
+	</ThingDef>
+
+  <!-- Colored for space maps -->
+  <ThingDef ParentName="AncientFortifiedWall">
+    <defName>VGE_OrbitalPirateFortifiedWall</defName>
+    <label>fortified wall</label>
+    <description>A reinforced wall made of an ultratech polymer and patched up with whatever salvagers found.</description>
+    <graphicData>
+      <color>(96,80,80)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+    </statBases>
+	<designationCategory>VGE_Designer</designationCategory>
+  </ThingDef>
+
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE_SalvagerDropship</defName>
+		<label>salvager dropship</label>
+		<description>A chemfuel-powered heavily armored dropship equipped with rocketswarm launchers. Designed for carpet bombing and incursions into enemy territory. This particular dropship seems to belong to salvagers.</description>
+		<thingClass>Building</thingClass>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>50</pathCost>
+		<size>(3,5)</size>
+		<rotatable>true</rotatable>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<WorkToBuild>3000</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/SalvagerDropship/SalvagerDropship</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(7,7)</drawSize>
+		</graphicData>
+		<costList>
+			<Steel>105</Steel>
+			<Plasteel>65</Plasteel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<ShuttleEngine>1</ShuttleEngine>
+		</costList>
+		<killedLeavings>
+			<ChunkSlagSteel>3</ChunkSlagSteel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</killedLeavings>
+		<resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>true</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Shuttle">
+				<shipDef>VGE_Ship_SalvagerDropship</shipDef>
+			</li>
+			<li Class="CompProperties_Transporter">
+				<massCapacity>2000</massCapacity>
+				<max1PerGroup>true</max1PerGroup>
+				<canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+				<showOverallStats>false</showOverallStats>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE_GlowstickPile_Green</defName>
+		<label>glowstick pile</label>
+		<description>A jumbled heap of glowsticks still spilling a soft, ethereal luminescence across the floor.</description>
+		<passability>Standable</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+        <altitudeLayer>FloorCoverings</altitudeLayer>
+		<statBases>
+			<MaxHitPoints>25</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/GlowstickPile/GlowstickPile_Green</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(1,1)</drawSize>
+    		<shaderType>Transparent</shaderType>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+    	    <isEdifice>false</isEdifice>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(81, 255, 157, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE_GlowstickPile_Orange</defName>
+		<label>glowstick pile</label>
+		<description>A jumbled heap of glowsticks still spilling a soft, ethereal luminescence across the floor.</description>
+		<passability>Standable</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+        <altitudeLayer>FloorCoverings</altitudeLayer>
+		<statBases>
+			<MaxHitPoints>25</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/GlowstickPile/GlowstickPile_Orange</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(1,1)</drawSize>
+    		<shaderType>Transparent</shaderType>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+    	    <isEdifice>false</isEdifice>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(255, 186, 81, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="VGE_GravshipExpandedChapterTwoBuildingBase">
+		<defName>VGE_GlowstickPile_Blue</defName>
+		<label>glowstick pile</label>
+		<description>A jumbled heap of glowsticks still spilling a soft, ethereal luminescence across the floor.</description>
+		<passability>Standable</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+        <altitudeLayer>FloorCoverings</altitudeLayer>
+		<statBases>
+			<MaxHitPoints>25</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>100</WorkToBuild>
+		</statBases>
+		<graphicData>
+			<texPath>Things/OrbitalStation/GlowstickPile/GlowstickPile_Blue</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(1,1)</drawSize>
+    		<shaderType>Transparent</shaderType>
+		</graphicData>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+    	    <isEdifice>false</isEdifice>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(99, 69, 255, 0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+	 
+	 <TransportShipDef>
+	   <defName>VGE_Ship_SalvagerDropship</defName>
+	   <label>salvager dropship</label>
+	   <shipThing>VGE_SalvagerDropship</shipThing>
+	   <arrivingSkyfaller>VGE_SalvagerDropshipIncoming</arrivingSkyfaller>
+	   <leavingSkyfaller>VGE_SalvagerDropshipLeaving</leavingSkyfaller>
+	 </TransportShipDef>
+
+</Defs>
