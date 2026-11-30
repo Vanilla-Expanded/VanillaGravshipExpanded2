@@ -46,6 +46,7 @@ namespace VanillaGravshipExpanded2
         public static SoundDef VEG_InsectoidTurretTargetAcquired;
 
 		public static TerrainDef VGE_GravshipSubarmor;
+		public static TerrainDef VGE_AncientSubstructure;
 		public static TerrainDef VGE_EnemySubstructure;
 		public static TerrainDef VGE_EnemySubarmor;
 		public static TerrainDef VGE_Subcreep;

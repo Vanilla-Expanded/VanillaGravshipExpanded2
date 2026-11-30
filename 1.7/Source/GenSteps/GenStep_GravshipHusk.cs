@@ -4,15 +4,13 @@ using Verse;
 
 namespace VanillaGravshipExpanded2
 {
-    public class GenStep_GravshipHusk : GenStep_SpaceEncounter
-    {
+	public class GenStep_GravshipHusk : GenStep_GravshipWreck
+	{
         public override int SeedPart => 1634184427;
-        public StructureSetDef structureSetDef;
 
-        protected override void GenerateSpaceMap(Map map, GenStepParams parms)
-        {
-            map.OrbitalDebris = InternalDefOf.VGE_GravshipDebris;
-            StructureSetGenerator.Generate(map, structureSetDef, Faction.OfAncients);
-        }
-    }
+		protected override void GenerateWreck(Map map, GenStepParams parms)
+		{
+			StructureSetGenerator.Generate(map, structureSetDef, Faction.OfAncients);
+		}
+	}
 }

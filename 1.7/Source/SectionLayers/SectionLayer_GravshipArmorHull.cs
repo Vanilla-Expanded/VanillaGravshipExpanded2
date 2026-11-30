@@ -320,59 +320,66 @@ namespace VanillaGravshipExpanded2
             }
         }
 
-        public static bool ShouldDrawCornerPiece(IntVec3 pos, Map map, TerrainGrid terrGrid, out CornerType cornerType, out Color color)
-        {
-            cornerType = CornerType.None;
-            color = Color.white;
-            if (pos.GetEdifice(map) != null)
-            {
-                return false;
-            }
-            var terrainDef = terrGrid.FoundationAt(pos);
-            if (terrainDef != null && terrainDef.IsSubstructure)
-            {
-                return false;
-            }
-            TerrainDef combinedDef = terrainDef ?? terrGrid.TerrainAt(pos);
-            if (combinedDef != null && combinedDef.GetModExtension<SubstructureEdgeGraphicsExtension>()?.renderAsSubstructure == true)
-            {
-                return false;
-            }
-            for (int i = 0; i < Directions.Length; i++)
-            {
-                tmpChecks[i] = (pos + Directions[i]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
-            }
-            if (tmpChecks[0] && tmpChecks[3] && !tmpChecks[2] && !tmpChecks[1])
-            {
-                cornerType = (tmpChecks[4] ? CornerType.Corner_NW : CornerType.Diagonal_NW);
-            }
-            else if (tmpChecks[0] && tmpChecks[1] && !tmpChecks[2] && !tmpChecks[3])
-            {
-                cornerType = (tmpChecks[5] ? CornerType.Corner_NE : CornerType.Diagonal_NE);
-            }
-            else if (tmpChecks[2] && tmpChecks[1] && !tmpChecks[0] && !tmpChecks[3])
-            {
-                cornerType = (tmpChecks[6] ? CornerType.Corner_SE : CornerType.Diagonal_SE);
-            }
-            else if (tmpChecks[2] && tmpChecks[3] && !tmpChecks[0] && !tmpChecks[1])
-            {
-                cornerType = (tmpChecks[7] ? CornerType.Corner_SW : CornerType.Diagonal_SW);
-            }
-            if (cornerType == CornerType.None)
-            {
-                return false;
-            }
-            for (int j = 0; j < directionPairs.Length; j++)
-            {
-                var list = directionPairs[j].Where(num2 => tmpChecks[num2]).ToList();
-                if (list.Count > 0)
-                {
-                    int num = list.First();
-                    color = (pos + Directions[num]).GetEdificeSafe(map).DrawColor;
-                    break;
-                }
-            }
-            return true;
-        }
+		public static bool ShouldDrawCornerPiece(IntVec3 pos, Map map, TerrainGrid terrGrid, out CornerType cornerType, out Color color)
+		{
+			cornerType = CornerType.None;
+			color = Color.white;
+			if (pos.GetEdifice(map) != null)
+			{
+				return false;
+			}
+			var terrainDef = terrGrid.FoundationAt(pos);
+			if (terrainDef != null && terrainDef.IsSubstructure)
+			{
+				return false;
+			}
+			TerrainDef combinedDef = terrainDef ?? terrGrid.TerrainAt(pos);
+			if (combinedDef != null && combinedDef.GetModExtension<SubstructureEdgeGraphicsExtension>()?.renderAsSubstructure == true)
+			{
+				return false;
+			}
+			for (int i = 0; i < 4; i++)
+			{
+				tmpChecks[i] = (pos + Directions[i]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
+			}
+			if (tmpChecks[0] && tmpChecks[3] && !tmpChecks[2] && !tmpChecks[1])
+			{
+				tmpChecks[4] = (pos + Directions[4]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
+				cornerType = (tmpChecks[4] ? CornerType.Corner_NW : CornerType.Diagonal_NW);
+			}
+			else if (tmpChecks[0] && tmpChecks[1] && !tmpChecks[2] && !tmpChecks[3])
+			{
+				tmpChecks[5] = (pos + Directions[5]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
+				cornerType = (tmpChecks[5] ? CornerType.Corner_NE : CornerType.Diagonal_NE);
+			}
+			else if (tmpChecks[2] && tmpChecks[1] && !tmpChecks[0] && !tmpChecks[3])
+			{
+				tmpChecks[6] = (pos + Directions[6]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
+				cornerType = (tmpChecks[6] ? CornerType.Corner_SE : CornerType.Diagonal_SE);
+			}
+			else if (tmpChecks[2] && tmpChecks[3] && !tmpChecks[0] && !tmpChecks[1])
+			{
+				tmpChecks[7] = (pos + Directions[7]).GetEdificeSafe(map)?.def == InternalDefOf.VGE_GravshipArmor;
+				cornerType = (tmpChecks[7] ? CornerType.Corner_SW : CornerType.Diagonal_SW);
+			}
+			if (cornerType == CornerType.None)
+			{
+				return false;
+			}
+			for (int j = 0; j < directionPairs.Length; j++)
+			{
+				var pair = directionPairs[j];
+				for (int k = 0; k < pair.Length; k++)
+				{
+					var num = pair[k];
+					if (tmpChecks[num])
+					{
+						color = (pos + Directions[num]).GetEdificeSafe(map).DrawColor;
+						return true;
+					}
+				}
+			}
+			return true;
+		}
     }
 }

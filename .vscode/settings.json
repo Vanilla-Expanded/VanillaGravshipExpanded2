@@ -1,4 +1,7 @@
 {
 	"dotnet.preferCSharpExtension": true,
-    "dotnet.defaultSolution": "1.6/Source/VanillaGravshipExpanded2.sln"
+    "dotnet.defaultSolution": "1.7/Source/VanillaGravshipExpanded2.sln",
+    "files.exclude": {
+        "1.6": true
+    }
 }

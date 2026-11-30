@@ -3,6 +3,7 @@ using RimWorld;
 using RimWorld.Planet;
 using VanillaGravshipExpanded;
 using Verse;
+using PipeSystem;
 
 namespace VanillaGravshipExpanded2
 {
@@ -30,60 +31,67 @@ namespace VanillaGravshipExpanded2
             Scribe_Values.Look(ref customDescription, "customDescription");
         }
 
-        public override void Tick()
-        {
-            base.Tick();
-            if (!HasMap) return;
-            if (closingInCheckTick == -1 && threatDef == InternalDefOf.VGE_EnemyGravjumper && !defeated)
-            {
-                closingInCheckTick = Find.TickManager.TicksGame + Rand.RangeInclusive(12, 16) * GenDate.TicksPerHour;
-            }
-            if (closingInCheckTick > 0 && Find.TickManager.TicksGame >= closingInCheckTick && !defeated && CheckClosingInMidBattle())
-            {
-                return;
-            }
-            if (!defeated)
-            {
-                var playerMap = WorldComponent_GravshipCombat.Instance.GetPlayerTargetMap();
-                if (playerMap != null && playerMap.mapPawns.AnyFreeColonistSpawned)
-                {
-                    playerDestroyedTick = -1;
-                    var dist = DistanceUtil.GetDistanceInOrbitTiles(Tile, playerMap.Tile);
-                    if (dist > threatDef.escapeDistance && !Map.mapPawns.AnyFreeColonistSpawned)
-                    {
-                        threatDef.Worker.OnEscape(this);
-                        Destroy();
-                        return;
-                    }
-                }
-                else if (playerDestroyedTick < 0 && (playerMap == null || !playerMap.mapPawns.AllPawns.Any(p => p.Faction == Faction.OfPlayer)))
-                {
-                    playerDestroyedTick = Find.TickManager.TicksGame + threatDef.hoursBombardmentOnEngineDestroyed * GenDate.TicksPerHour;
-                }
+		public override void Tick()
+		{
+			base.Tick();
+			if (HasMap is false)
+			{
+				if (despawnTick > 0 && Find.TickManager.TicksGame >= despawnTick)
+				{
+					Destroy();
+				}
+				return;
+			}
+			if (closingInCheckTick == -1 && threatDef == InternalDefOf.VGE_EnemyGravjumper && !defeated)
+			{
+				closingInCheckTick = Find.TickManager.TicksGame + Rand.RangeInclusive(12, 16) * GenDate.TicksPerHour;
+			}
+			if (closingInCheckTick > 0 && Find.TickManager.TicksGame >= closingInCheckTick && !defeated && CheckClosingInMidBattle())
+			{
+				return;
+			}
+			if (!defeated)
+			{
+				var playerMap = WorldComponent_GravshipCombat.Instance.GetPlayerTargetMap();
+				if (playerMap != null && playerMap.mapPawns.AnyFreeColonistSpawned)
+				{
+					playerDestroyedTick = -1;
+					var dist = DistanceUtil.GetDistanceInOrbitTiles(Tile, playerMap.Tile);
+					if (dist > threatDef.escapeDistance && !Map.mapPawns.AnyFreeColonistSpawned)
+					{
+						threatDef.Worker.OnEscape(this);
+						Destroy();
+						return;
+					}
+				}
+				else if (playerDestroyedTick < 0 && (playerMap == null || !playerMap.mapPawns.AllPawns.Any(p => p.Faction == Faction.OfPlayer)))
+				{
+					playerDestroyedTick = Find.TickManager.TicksGame + threatDef.hoursBombardmentOnEngineDestroyed * GenDate.TicksPerHour;
+				}
 
-                if (threatDef.Worker.ShouldDefeat(Map))
-                    Defeat();
-            }
+				if (threatDef.Worker.ShouldDefeat(Map))
+					Defeat();
+			}
 
-            if (playerDestroyedTick > 0)
-            {
-                if (Find.TickManager.TicksGame >= playerDestroyedTick)
-                {
-                    playerDestroyedTick = -1;
-                    threatDef.Worker.OnEngineDestroyed(this);
-                    despawnTick = Find.TickManager.TicksGame;
-                }
-            }
+			if (playerDestroyedTick > 0)
+			{
+				if (Find.TickManager.TicksGame >= playerDestroyedTick)
+				{
+					playerDestroyedTick = -1;
+					threatDef.Worker.OnEngineDestroyed(this);
+					despawnTick = Find.TickManager.TicksGame;
+				}
+			}
 
-            if (despawnTick > 0)
-            {
-                if (Find.TickManager.TicksGame >= despawnTick && GravshipUtility.GetPlayerGravEngine_NewTemp(Map) == null)
-                {
-                    Destroy();
-                    return;
-                }
-            }
-        }
+			if (despawnTick > 0)
+			{
+				if (Find.TickManager.TicksGame >= despawnTick && GravshipUtility.GetPlayerGravEngine_NewTemp(Map) == null)
+				{
+					Destroy();
+					return;
+				}
+			}
+		}
 
         private bool CheckClosingInMidBattle()
         {
@@ -109,27 +117,27 @@ namespace VanillaGravshipExpanded2
             return false;
         }
 
-        public void Defeat()
-        {
-            defeated = true;
-            WorldComponent_GravshipCombat.Instance.RemoveVisibility(WorldComponent_GravshipCombat.Instance.visibility);
+		public void Defeat()
+		{
+			defeated = true;
+			WorldComponent_GravshipCombat.Instance.RemoveVisibility(WorldComponent_GravshipCombat.Instance.visibility);
 
-            var despawnTicks = threatDef.despawnHours * GenDate.TicksPerHour;
-            Find.LetterStack.ReceiveLetter(threatDef.defeatLetter, threatDef.defeatLetterDesc.Formatted(despawnTicks.ToStringTicksToPeriod()), LetterDefOf.PositiveEvent);
-            despawnTick = Find.TickManager.TicksGame + despawnTicks;
-            threatDef.Worker.OnDefeat(Map);
-        }
+			var despawnTicks = threatDef.despawnHours * GenDate.TicksPerHour;
+			Find.LetterStack.ReceiveLetter(threatDef.defeatLetter, threatDef.defeatLetterDesc.Formatted(despawnTicks.ToStringTicksToPeriod()), LetterDefOf.PositiveEvent);
+			despawnTick = Find.TickManager.TicksGame + despawnTicks;
+			if (HasMap) threatDef.Worker.OnDefeat(Map);
+		}
 
-        public override string GetInspectString()
-        {
-            var sb = new System.Text.StringBuilder();
-            sb.AppendLine(base.GetInspectString());
-            if (defeated && despawnTick > 0 && GravshipUtility.GetPlayerGravEngine_NewTemp(Map) == null)
-            {
-                sb.AppendLine("VGE_DestabilizesIn".Translate((despawnTick - Find.TickManager.TicksGame).ToStringTicksToPeriod()));
-            }
-            return sb.ToString().TrimEndNewlines();
-        }
+		public override string GetInspectString()
+		{
+			var sb = new System.Text.StringBuilder();
+			sb.AppendLine(base.GetInspectString());
+			if (defeated && despawnTick > 0 && (HasMap is false || GravshipUtility.GetPlayerGravEngine_NewTemp(Map) is null))
+			{
+				sb.AppendLine("VGE_DestabilizesIn".Translate((despawnTick - Find.TickManager.TicksGame).ToStringTicksToPeriod()));
+			}
+			return sb.ToString().TrimEndNewlines();
+		}
 
         public override bool ShouldRemoveMapNow(out bool alsoRemoveWorldObject)
         {

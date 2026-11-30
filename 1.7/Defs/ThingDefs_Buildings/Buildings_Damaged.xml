@@ -603,7 +603,7 @@
 		<size>(1,1)</size>
 		<rotatable>false</rotatable>
 		<costList>
-			<Gravcore>1</Gravcore>
+			<Gravcore>2</Gravcore>
 			<GravlitePanel>50</GravlitePanel>
 			<ComponentIndustrial>4</ComponentIndustrial>
 			<Steel>60</Steel>
@@ -826,7 +826,7 @@
 		<rotatable>false</rotatable>
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
 		<costList>
-			<Gravcore>1</Gravcore>
+			<Gravcore>2</Gravcore>
 			<GravlitePanel>60</GravlitePanel>
 			<ComponentSpacer>4</ComponentSpacer>
 			<Steel>90</Steel>
@@ -869,6 +869,7 @@
             <ComponentSpacer>12</ComponentSpacer>
             <Plasteel>150</Plasteel>
         </killedLeavings>
+        <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
 		<statBases>
 			<MaxHitPoints>2500</MaxHitPoints>
 			<Flammability>0.6</Flammability>

@@ -14,6 +14,7 @@ namespace VanillaGravshipExpanded2
         private bool warned400k;
         private bool warned600k;
         private bool detectionImminent;
+		private List<ThingDef> scannerDefs;
         private int detectionTick = -1;
         public bool incomingWarplatform;
         public int warplatformTick = -1;
@@ -97,44 +98,79 @@ namespace VanillaGravshipExpanded2
             return Find.Maps.FirstOrDefault(m => m.mapPawns.AnyFreeColonistSpawned && m.Parent is not MapParent_WarPlatform && m.IsPocketMap is false) ?? Find.AnyPlayerHomeMap ?? Find.Maps.FirstOrDefault(m => m.Parent is not MapParent_WarPlatform && m.IsPocketMap is false);
         }
 
-        public override void WorldComponentTick()
-        {
-            base.WorldComponentTick();
-            if (visibility > 0)
-            {
-                RemoveVisibility(112f / 2500f);
-            }
+		public override void WorldComponentTick()
+		{
+			base.WorldComponentTick();
+			if (visibility > 0)
+			{
+				RemoveVisibility(112f / 2500f);
+			}
 
-            if (incomingWarplatform)
-            {
-                if (Find.TickManager.TicksGame >= warplatformTick)
-                {
-                    if (activeThreatDef != InternalDefOf.VGE_SalvagerStation) SpawnActiveWarplatform();
-                }
-            }
+			if (Find.TickManager.TicksGame % 250 == 0)
+			{
+				if (scannerDefs is null)
+				{
+					scannerDefs = [];
+					var allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+					for (var i = 0; i < allDefs.Count; i++)
+					{
+						var comps = allDefs[i].comps;
+						if (comps is null) continue;
+						foreach (var comp in comps)
+						{
+							var compClass = comp.compClass;
+							if (compClass is not null && (compClass == typeof(CompOrbitalScanner) || compClass.IsSubclassOf(typeof(CompOrbitalScanner))))
+							{
+								scannerDefs.Add(allDefs[i]);
+								break;
+							}
+						}
+					}
+				}
+				for (var i = 0; i < Find.Maps.Count; i++)
+				{
+					for (var j = 0; j < scannerDefs.Count; j++)
+					{
+						var scanners = Find.Maps[i].listerThings.ThingsOfDef(scannerDefs[j]);
+						for (var k = 0; k < scanners.Count; k++)
+						{
+							var power = scanners[k].TryGetComp<CompOrbitalScanner>().PowerTrader;
+							if (power is null || power.PowerOn) AddVisibility((320f / 2500f) * 250f);
+						}
+					}
+				}
+			}
 
-            if (tributeDemandTick > 0 && Find.TickManager.TicksGame >= tributeDemandTick)
-            {
-                ShowTributeDemandDialog(engineLockedRemotely);
-                tributeDemandTick = -1;
-            }
+			if (incomingWarplatform)
+			{
+				if (Find.TickManager.TicksGame >= warplatformTick)
+				{
+					if (activeThreatDef != InternalDefOf.VGE_SalvagerStation) SpawnActiveWarplatform();
+				}
+			}
 
-            if (salvagerDropshipTick > 0 && Find.TickManager.TicksGame >= salvagerDropshipTick)
-            {
-                salvagerDropshipTick = -1;
-                var parms = PawnsArrivalModeWorker_SalvagerDropshipRaid.CreateRaidParms(GetPlayerTargetMap());
-                IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
-            }
+			if (tributeDemandTick > 0 && Find.TickManager.TicksGame >= tributeDemandTick)
+			{
+				ShowTributeDemandDialog(engineLockedRemotely);
+				tributeDemandTick = -1;
+			}
 
-            if (gravjumperLandingTick > 0 && Find.TickManager.TicksGame >= gravjumperLandingTick)
-            {
-                gravjumperLandingTick = -1;
-                LandGravjumperOnPlayerMap(GetPlayerTargetMap());
-            }
+			if (salvagerDropshipTick > 0 && Find.TickManager.TicksGame >= salvagerDropshipTick)
+			{
+				salvagerDropshipTick = -1;
+				var parms = PawnsArrivalModeWorker_SalvagerDropshipRaid.CreateRaidParms(GetPlayerTargetMap());
+				IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
+			}
 
-            if (emergencyGravshipGeneratorCooldownTicks > 0)
-                emergencyGravshipGeneratorCooldownTicks--;
-        }
+			if (gravjumperLandingTick > 0 && Find.TickManager.TicksGame >= gravjumperLandingTick)
+			{
+				gravjumperLandingTick = -1;
+				LandGravjumperOnPlayerMap(GetPlayerTargetMap());
+			}
+
+			if (emergencyGravshipGeneratorCooldownTicks > 0)
+				emergencyGravshipGeneratorCooldownTicks--;
+		}
 
         public void PayTribute(Map map)
         {
@@ -300,16 +336,17 @@ namespace VanillaGravshipExpanded2
             return counts.Select(kvp => $"{kvp.Value}x {kvp.Key}").ToLineList();
         }
 
-        public void TriggerEncounter()
-        {
-            var engine = GravEngineTracker.GetPlayerGravEngine();
-            var validThreats = DefDatabase<GravshipThreatDef>.AllDefsListForReading.Where(x => engine == null || x.Worker.CanFire(engine));
-            if (validThreats.TryRandomElementByWeight(x => x.weight, out var selected))
-            {
-                activeThreatDef = selected;
-                selected.Worker.Fire(engine);
-            }
-        }
+		public void TriggerEncounter()
+		{
+			if (incomingWarplatform || tributeDemandTick > 0) return;
+			var engine = GravEngineTracker.GetPlayerGravEngine();
+			var validThreats = DefDatabase<GravshipThreatDef>.AllDefsListForReading.Where(x => engine == null || x.Worker.CanFire(engine));
+			if (validThreats.TryRandomElementByWeight(x => x.weight, out var selected))
+			{
+				activeThreatDef = selected;
+				selected.Worker.Fire(engine);
+			}
+		}
 
         public void SpawnActiveWarplatform()
         {

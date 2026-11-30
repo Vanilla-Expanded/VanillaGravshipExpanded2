@@ -102,6 +102,7 @@
         <defName>VGE_GravshipHusk</defName>
         <label>gravship husk</label>
         <description>A derelict gravship husk, severely ravaged by countless years adrift in space. Its skeletal frame is all that remains, but its tough structure still holds fragments of twisted metals and components that can be salvaged.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</description>
+        <worldObjectClass>VanillaGravshipExpanded2.MapParent_GravshipHusk</worldObjectClass>
         <mapGenerator>VGE_GravshipHusk</mapGenerator>
         <expandingIconTexture>UI/MapIcons/VGE_GravshipHusk</expandingIconTexture>
         <overrideMapSize>(250,1,250)</overrideMapSize>

@@ -4,7 +4,6 @@
 	<LandingOutcomeDef>
 		<defName>VGE_BlazingReentry</defName>
 		<letterLabel>blazing re-entry</letterLabel>
-    <letterText></letterText>
 		<letterText>A calibration error in the thruster dampeners caused to vent excess energy during {GRAVSHIP}’s descent. It has streaked across the sky like a brilliant, roaring meteor, making its approach and exact landing coordinates impossible for anyone on the ground to miss.</letterText>
 		<letterDef>NegativeEvent</letterDef>
 		<workerClass>VanillaGravshipExpanded2.LandingOutcomeWorker_Visibility</workerClass>

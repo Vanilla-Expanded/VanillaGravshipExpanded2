@@ -281,4 +281,45 @@
 			<layer>Orbit</layer>
 		</root>
 	</QuestScriptDef>
+
+	<QuestScriptDef>
+		<defName>VGE_OpportunitySite_GravshipHusk</defName>
+		<randomlySelectable>false</randomlySelectable>
+		<givenBy>
+			<li>OrbitalScanner</li>
+		</givenBy>
+		<rootSelectionWeight>1</rootSelectionWeight>
+		<isRootSpecial>true</isRootSpecial>
+		<autoAccept>true</autoAccept>
+		<questNameRules>
+			<rulesStrings>
+				<li>questName->Gravship husk</li>
+			</rulesStrings>
+		</questNameRules>
+		<questDescriptionRules>
+			<rulesStrings>
+				<li>questDescription->[discoveryMethod] the location of a gravship husk. This ancient wreck, ravaged by countless years adrift in space, is a skeletal frame still holding fragments of twisted metals and components that can be salvaged.\n\nThe husk will eventually drift out of scanning range and be lost, so plan your salvage run soon. You can reach the location with transport pods, shuttles, or a gravship. Equip your colonists with sufficient orbital apparel before departing.</li>
+			</rulesStrings>
+		</questDescriptionRules>
+		<canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+		<root Class="QuestNode_Sequence">
+			<nodes>
+				<li Class="QuestNode_IsSet">
+					<name>discoveryMethod</name>
+					<elseNode Class="QuestNode_RandomNode">
+						<nodes>
+							<li Class="QuestNode_Set">
+								<name>discoveryMethod</name>
+								<value>You have discovered</value>
+							</li>
+						</nodes>
+					</elseNode>
+				</li>
+				<li Class="QuestNode_Root_Asteroid">
+					<layerDef>Orbit</layerDef>
+					<worldObjectDef>VGE_GravshipHusk</worldObjectDef>
+				</li>
+			</nodes>
+		</root>
+	</QuestScriptDef>
 </Defs>

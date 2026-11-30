@@ -13,7 +13,7 @@
             "command": "dotnet",
             "args": [
                 "build",
-                "${workspaceFolder}/1.6/Source/VanillaGravshipExpanded2.csproj"
+                "${workspaceFolder}/1.7/Source/VanillaGravshipExpanded2.csproj"
             ],
             "problemMatcher": "$msCompile",
             "group": {

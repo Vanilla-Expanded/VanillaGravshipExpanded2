@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -8,77 +9,70 @@ namespace VanillaGravshipExpanded2;
 [HarmonyPatch(typeof(PowerNet), nameof(PowerNet.DistributeEnergyAmongBatteries))]
 public static class PowerNet_DistributeEnergyAmongBatteries_Patch
 {
-    private static void Prefix(PowerNet __instance, ref float energy)
-    {
-        if (energy <= 0f)
-            return;
+	private static readonly List<CompPower_InputOnlyBattery> scratch = [];
 
-        var batteries = VGE2_MapComponent.GetCompFast(__instance.Map).unchargedBatteries;
-        if (batteries is not { Count: > 0 })
-            return;
+	private static void Prefix(PowerNet __instance, ref float energy)
+	{
+		if (energy <= 0f)
+			return;
 
-        var batteriesInSameNet = 0;
-        for (var i = 0; i < batteries.Count; i++)
-        {
-            if (batteries[i].PowerNet == __instance)
-                batteriesInSameNet++;
-        }
+		var batteries = VGE2_MapComponent.GetCompFast(__instance.Map).unchargedBatteries;
+		if (batteries.Count == 0)
+			return;
 
-        if (batteriesInSameNet <= 0)
-            return;
+		scratch.Clear();
+		for (var i = 0; i < batteries.Count; i++)
+		{
+			if (batteries[i].PowerNet == __instance && batteries[i].AmountCanAccept > 0f)
+			{
+				scratch.Add(batteries[i]);
+			}
+		}
 
-        batteries.Shuffle();
+		if (scratch.Count == 0)
+			return;
 
-        for (var tries = 0;; tries++)
-        {
-            // Too many attempts, break
-            if (tries > 10000)
-            {
-                Log.Error("Too many iterations");
-                break;
-            }
+		scratch.Shuffle();
 
-            // Grab the lowest count we can add to any battery
-            var minAmount = float.MaxValue;
-            for (var i = 0; i < batteries.Count; i++)
-            {
-                if (batteries[i].PowerNet == __instance)
-                    minAmount = Mathf.Min(minAmount, batteries[i].AmountCanAccept);
-            }
+		var tries = 0;
+		do
+		{
+			tries++;
+			// Too many attempts, break
+			if (tries > 10000)
+			{
+				Log.Error("Too many iterations");
+				break;
+			}
 
-            // Try to fill up all batteries by splitting all the extra energy equally
-            if (energy < minAmount * batteriesInSameNet)
-            {
-                var addPerBattery = energy / batteriesInSameNet;
-                for (var i = 0; i < batteries.Count; i++)
-                {
-                    if (batteries[i].PowerNet == __instance)
-                        batteries[i].AddEnergy(addPerBattery);
-                }
-                energy = 0f;
-                break;
-            }
+			var minAmount = float.MaxValue;
+			foreach (var item in scratch) minAmount = Mathf.Min(minAmount, item.AmountCanAccept);
 
-            // Fill up batteries by minimum amount possible, while removing all full batteries or batteries matching min amount
-            for (var i = batteries.Count - 1; i >= 0; i--)
-            {
-                if (batteries[i].PowerNet == __instance)
-                {
-                    var amount = batteries[i].AmountCanAccept;
-                    var shouldRemove = amount <= 0f;
-                    if (minAmount > 0)
-                        batteries[i].AddEnergy(minAmount);
-                    if (shouldRemove)
-                    {
-                        batteriesInSameNet--;
-                        batteries.RemoveAt(i);
-                    }
-                }
-            }
+			if (energy >= minAmount * scratch.Count)
+			{
+				for (var i = scratch.Count - 1; i >= 0; i--)
+				{
+					var amountCanAccept = scratch[i].AmountCanAccept;
+					scratch[i].AddEnergy(minAmount);
+					energy -= minAmount;
+					if (amountCanAccept == minAmount)
+					{
+						scratch.RemoveAt(i);
+					}
+				}
+				continue;
+			}
 
-            // If there's basically no power, or batteries are full, break
-            if (energy < 0.0005f || batteriesInSameNet <= 0)
-                break;
-        }
-    }
+			var addPerBattery = energy / scratch.Count;
+			for (var i = 0; i < scratch.Count; i++)
+			{
+				scratch[i].AddEnergy(addPerBattery);
+			}
+			energy = 0f;
+			break;
+		}
+		while (energy >= 0.0005f && scratch.Count > 0);
+
+		scratch.Clear();
+	}
 }

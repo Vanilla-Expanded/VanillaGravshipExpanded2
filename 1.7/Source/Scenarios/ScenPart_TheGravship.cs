@@ -30,19 +30,24 @@ namespace VanillaGravshipExpanded2
             Scribe_Values.Look(ref enemyArrived, "enemyArrived", false);
         }
 
-        public override void PostMapGenerate(Map map)
-        {
-            base.PostMapGenerate(map);
-            if (Find.GameInitData is null) return;
-            enemyArrived = false;
-            engineReadyLetterSent = false;
-            WorldComponent_GravshipCombat.Instance.visibility = StartingVisibility;
-            engineReadyTick = Find.TickManager.TicksGame + EngineCooldownDuration;
-            enemyArrivalTick = Find.TickManager.TicksGame + EnemyArrivalDelay;
-            var engine = GravEngineTracker.GetPlayerGravEngine();
-            engine.cooldownCompleteTick = engineReadyTick;
-            // Battery refill handled by ScenPart_PlayerPawnsArriveMethod in VGE1 and our hook to postGravshipGenerated in VGE2
-        }
+		public override void PostMapGenerate(Map map)
+		{
+			base.PostMapGenerate(map);
+			if (Find.GameInitData is null) return;
+			var engine = GravEngineTracker.GetPlayerGravEngine();
+			if (engine is null)
+			{
+				Log.Error("[VGE] Gravship battle scenario: no player grav engine after map generation; enemy arrival not scheduled.");
+				return;
+			}
+			enemyArrived = false;
+			engineReadyLetterSent = false;
+			WorldComponent_GravshipCombat.Instance.visibility = StartingVisibility;
+			engineReadyTick = Find.TickManager.TicksGame + EngineCooldownDuration;
+			enemyArrivalTick = Find.TickManager.TicksGame + EnemyArrivalDelay;
+			engine.cooldownCompleteTick = engineReadyTick;
+			// Battery refill handled by ScenPart_PlayerPawnsArriveMethod in VGE1 and our hook to postGravshipGenerated in VGE2
+		}
 
         public void NotifyPlayerEscaped()
         {

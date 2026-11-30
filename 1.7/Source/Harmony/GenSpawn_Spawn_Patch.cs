@@ -11,18 +11,18 @@ namespace VanillaGravshipExpanded2
     [HarmonyPatch(typeof(GenSpawn), nameof(GenSpawn.Spawn), new[] { typeof(Thing), typeof(IntVec3), typeof(Map), typeof(Rot4), typeof(WipeMode), typeof(bool), typeof(bool) })]
     public static class GenSpawn_Spawn_Patch
     {
-        public static void Prefix(Thing newThing, Map map, bool respawningAfterLoad)
-        {
-            if (!respawningAfterLoad && map.Biome.inVacuum && newThing is Pawn pawn && pawn.RaceProps.Humanlike && pawn.Faction != null && pawn.Faction.HostileTo(Faction.OfPlayer))
-            {
-                var actions = new List<(float weight, Action action)>
-                {
-                    (1f, () => GiveApparel(pawn, InternalDefOf.VGE_Apparel_Astrorig, Rand.Range(0.07f, 0.36f))),
-                    (14f, () => GiveApparel(pawn, InternalDefOf.VGE_Apparel_DisposableOxygenPack, 1f))
-                };
-                actions.RandomElementByWeight(x => x.weight).action();
-            }
-        }
+		public static void Prefix(Thing newThing, Map map, bool respawningAfterLoad)
+		{
+			if (respawningAfterLoad is false && newThing is Pawn pawn && pawn.RaceProps.Humanlike && pawn.Faction?.HostileTo(Faction.OfPlayer) is true && map?.Biome.inVacuum is true)
+			{
+				var actions = new List<(float weight, Action action)>
+				{
+					(1f, () => GiveApparel(pawn, InternalDefOf.VGE_Apparel_Astrorig, Rand.Range(0.07f, 0.36f))),
+					(14f, () => GiveApparel(pawn, InternalDefOf.VGE_Apparel_DisposableOxygenPack, 1f))
+				};
+				actions.RandomElementByWeight(x => x.weight).action();
+			}
+		}
 
         private static void GiveApparel(Pawn pawn, ThingDef apparelDef, float fuelPct)
         {
