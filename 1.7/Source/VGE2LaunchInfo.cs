@@ -23,7 +23,7 @@ public class VGE2LaunchInfo : ExtendedLaunchInfoComp
 
         Scribe_Values.Look(ref launchVisibilityOffset, nameof(launchVisibilityOffset), 0);
         Scribe_Values.Look(ref launchVisibilityFactor, nameof(launchVisibilityFactor), 1f);
-        Scribe_Values.Look(ref launchVisibilityOffsetNoFactor, nameof(launchVisibilityOffsetNoFactor), 1f);
+        Scribe_Values.Look(ref launchVisibilityOffsetNoFactor, nameof(launchVisibilityOffsetNoFactor), 0);
     }
 
     public override void PostLandingEnded(Gravship gravship)
