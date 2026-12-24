@@ -174,7 +174,7 @@ namespace VanillaGravshipExpanded2
                 if (thing.TryGetComp<CompRefuelable>() is CompRefuelable r) r.Refuel(r.Props.fuelCapacity);
                 if (thing.TryGetComp<CompPowerBattery>() is CompPowerBattery b) b.SetStoredEnergyPct(1f);
                 if (thing.TryGetComp<CompPower_InputOnlyBattery>() is CompPower_InputOnlyBattery ib) ib.SetStoredEnergyPct(1f);
-                if (thing.TryGetComp<PipeSystem.CompResourceStorage>() is PipeSystem.CompResourceStorage rs) rs.AddResource(rs.Props.storageCapacity);
+                if (thing.TryGetComp<PipeSystem.CompResourceStorage>() is PipeSystem.CompResourceStorage rs) rs.AddResource(rs.StorageCapacity);
             }
         }
 
