@@ -70,11 +70,9 @@
         <ejectingFuelRespectsFuelMultiplier>true</ejectingFuelRespectsFuelMultiplier>
         <!-- Need to disable vanilla refuelable fuel gauge drawing -->
         <customFuelGauge>
-          <!-- 80% the size of a normal one -->
-          <sizeNorth>(0.6, 0.12)</sizeNorth>
-          <sizeSouth>(0.6, 0.12)</sizeSouth>
-          <sizeEast>(0.6, 0.12)</sizeEast>
-          <sizeWest>(0.6, 0.12)</sizeWest>
+          <!-- 80% the size of a normal one. -->
+          <!-- <size> handles all 4 directions, making other values optional if you need the same value for all 4. -->
+          <size>(0.6, 0.12)</size>
           <!-- Make the bar purple -->
           <barFilledColor>(0.54, 0.30, 0.85)</barFilledColor>
         </customFuelGauge>
